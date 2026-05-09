@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic
+sqlalchemy
+asyncpg
+motor
+pymongo
+python-jose
+passlib[bcrypt]
