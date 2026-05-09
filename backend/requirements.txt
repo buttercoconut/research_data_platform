@@ -1,9 +1,9 @@
+# requirements.txt
 fastapi
 uvicorn
-pydantic
 sqlalchemy
-asyncpg
-motor
+pydantic
+psycopg2-binary
 pymongo
-python-jose
-passlib[bcrypt]
+scikit-learn
+pandas
