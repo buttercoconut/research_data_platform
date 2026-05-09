@@ -1,60 +1,49 @@
-# backend/api/models.py
 from pydantic import BaseModel, Field
 from typing import List, Optional
-from datetime import datetime
 
-class ResearcherBase(BaseModel):
-    name: str = Field(..., example="Dr. Kim")
-    email: str = Field(..., example="kim@example.com")
-
-class ResearcherCreate(ResearcherBase):
-    pass
-
-class Researcher(ResearcherBase):
+class Research(BaseModel):
     id: int
-    created_at: datetime
-    class Config:
-        orm_mode = True
-
-class DatasetBase(BaseModel):
-    name: str
-    description: Optional[str] = None
-    research_id: int
-
-class DatasetCreate(DatasetBase):
-    pass
-
-class Dataset(DatasetBase):
-    id: int
-    created_at: datetime
-    class Config:
-        orm_mode = True
-
-class ExperimentBase(BaseModel):
-    name: str
-    dataset_id: int
-    parameters: dict
-
-class ExperimentCreate(ExperimentBase):
-    pass
-
-class Experiment(ExperimentBase):
-    id: int
-    result: dict
-    created_at: datetime
-    class Config:
-        orm_mode = True
-
-class ResearchBase(BaseModel):
     title: str
     description: Optional[str] = None
-    principal_investigator_id: int
+    principal_investigator: str
+    start_date: str
+    end_date: Optional[str] = None
 
-class ResearchCreate(ResearchBase):
-    pass
-
-class Research(ResearchBase):
+class Dataset(BaseModel):
     id: int
-    created_at: datetime
-    class Config:
-        orm_mode = True
+    research_id: int
+    name: str
+    description: Optional[str] = None
+    created_at: str
+
+class Experiment(BaseModel):
+    id: int
+    dataset_id: int
+    name: str
+    parameters: dict
+    results: dict
+    performed_at: str
+
+class User(BaseModel):
+    id: int
+    username: str
+    email: str
+    role: str
+    hashed_password: str
+
+class DatasetCreate(BaseModel):
+    research_id: int
+    name: str
+    description: Optional[str] = None
+
+class ExperimentCreate(BaseModel):
+    dataset_id: int
+    name: str
+    parameters: dict
+    results: dict
+
+class UserCreate(BaseModel):
+    username: str
+    email: str
+    password: str
+    role: str
